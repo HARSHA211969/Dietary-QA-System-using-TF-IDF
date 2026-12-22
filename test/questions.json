@@ -1,62 +1,25 @@
 [
-  {
-    "question": "What is a balanced diet?",
-    "expected_keyword": "balanced"
-  },
-  {
-    "question": "What are the benefits of protein?",
-    "expected_keyword": "protein"
-  },
-  {
-    "question": "Why is fiber important in a diet?",
-    "expected_keyword": "fiber"
-  },
-  {
-    "question": "What are vitamins and why are they important?",
-    "expected_keyword": "vitamin"
-  },
-  {
-    "question": "What is calorie intake?",
-    "expected_keyword": "calorie"
-  },
-  {
-    "question": "What foods are rich in iron?",
-    "expected_keyword": "iron"
-  },
-  {
-    "question": "What are the benefits of whole grains?",
-    "expected_keyword": "grain"
-  },
-  {
-    "question": "How does sugar affect health?",
-    "expected_keyword": "sugar"
-  },
-  {
-    "question": "What are healthy fats?",
-    "expected_keyword": "fat"
-  },
-  {
-    "question": "What is the role of calcium in the body?",
-    "expected_keyword": "calcium"
-  },
-  {
-    "question": "What are carbohydrates and their function?",
-    "expected_keyword": "carbohydrate"
-  },
-  {
-    "question": "How much water should one drink daily?",
-    "expected_keyword": "water"
-  },
-  {
-    "question": "What foods help with weight loss?",
-    "expected_keyword": "weight"
-  },
-  {
-    "question": "What is a vegetarian diet?",
-    "expected_keyword": "vegetarian"
-  },
-  {
-    "question": "What are the benefits of fruits and vegetables?",
-    "expected_keyword": "fruit"
-  }
+  { "question": "What is a balanced diet?", "expect": [["variety", "various", "different", "proportion", "adequate"], ["nutrients", "foodstuffs", "food groups", "foods"]] },
+  { "question": "What are the benefits of protein?", "expect": [["muscle", "growth", "repair", "tissue", "build", "enzyme", "maintenance"]] },
+  { "question": "Why is fiber important in a diet?", "expect": [["constipation", "bowel", "cholesterol", "laxat", "bulk", "satiety", "glucose", "stool"]] },
+  { "question": "What are vitamins and why are they important?", "expect": [["vitamin"], ["organic", "essential", "required", "needed", "small amount"]] },
+  { "question": "What is calorie intake?", "expect": [["calorie"], ["energy", "consumed", "weight", "per day"]] },
+  { "question": "What foods are rich in iron?", "expect": [["leafy", "meat", "liver", "legume", "pulses", "bean", "dates", "spinach", "poultry", "millet"]] },
+  { "question": "What are the benefits of whole grains?", "expect": [["fibre", "fiber", "heart", "cardiovascular", "vitamins", "minerals", "diabetes", "nutrients"]] },
+  { "question": "How does sugar affect health?", "expect": [["obesity", "weight", "caries", "tooth", "teeth", "diabetes", "dental", "overweight"]] },
+  { "question": "What are healthy fats?", "expect": [["unsaturated", "omega", "monounsaturated", "polyunsaturated"]] },
+  { "question": "What is the role of calcium in the body?", "expect": [["bone", "teeth", "muscle contraction", "clotting", "nerve"]] },
+  { "question": "What are carbohydrates and their function?", "expect": [["energy", "glucose", "fuel"]] },
+  { "question": "How much water should one drink daily?", "expect": [["glasses", "litre", "liter", " l "]] },
+  { "question": "What foods help with weight loss?", "expect": [["vegetable", "fruit", "fibre", "fiber", "whole grain", "protein", "low-fat", "low fat", "energy-dense"]] },
+  { "question": "What is a vegetarian diet?", "expect": [["meat", "plant", "animal", "vegan"]] },
+  { "question": "What are the benefits of fruits and vegetables?", "expect": [["vitamin", "mineral", "fibre", "fiber", "micronutrient", "antioxidant", "risk"]] },
+  { "question": "What is the dietary source of Vitamin C?", "expect": [["citrus", "amla", "guava", "fruit", "tomato", "orange"]] },
+  { "question": "What foods are rich in Vitamin D?", "expect": [["fish", "egg", "liver", "milk", "fortified", "mushroom"]] },
+  { "question": "What should a diabetic person eat?", "expect": [["fibre", "fiber", "whole", "vegetable", "cereal", "pulses", "carbohydrate", "legume"]] },
+  { "question": "Who won the cricket world cup?", "off_topic": true },
+  { "question": "What is the capital of France?", "off_topic": true },
+  { "question": "How do I fix my car engine?", "off_topic": true },
+  { "question": "Tell me a joke", "off_topic": true },
+  { "question": "Which is the best laptop to buy?", "off_topic": true }
 ]

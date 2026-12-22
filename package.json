@@ -10,7 +10,8 @@
     "qa": "node src/qa.js",
     "evaluate": "node src/evaluate.js",
     "pipeline": "npm run extract && npm run preprocess && npm run chunk",
-    "test": "node src/evaluate.js"
+    "test": "node src/evaluate.js",
+    "start": "node src/server.js"
   },
   "keywords": [
     "nlp",
@@ -26,5 +27,8 @@
     "fs-extra": "^11.3.3",
     "natural": "^8.1.0",
     "pdf-parse": "^1.1.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

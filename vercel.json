@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/server.js": {
+      "includeFiles": "data/processed/chunks.json",
+      "maxDuration": 60
+    }
+  },
+  "framework": "express"
+}

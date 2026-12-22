@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { cleanText, ensureDir, PATHS } = require("./utils");
+const { cleanDocument, repairSplitWords, ensureDir, PATHS } = require("./utils");
 
 /**
  * Clean a single extracted text file.
@@ -13,21 +13,13 @@ function processFile(fileName, current, total) {
   const inputPath = path.join(PATHS.EXTRACTED, fileName);
   const outputPath = path.join(PATHS.EXTRACTED, `${baseName}_clean.txt`);
 
-  if (fs.existsSync(outputPath)) {
-    const rawStat = fs.statSync(inputPath);
-    const cleanStat = fs.statSync(outputPath);
-    if (cleanStat.mtimeMs >= rawStat.mtimeMs) {
-      console.log(`  ⏭️  [${current}/${total}] Skipping (already cleaned): ${fileName}`);
-      return "skipped";
-    }
-  }
   try {
     const rawText = fs.readFileSync(inputPath, "utf-8");
     if (!rawText || rawText.trim().length === 0) {
       console.warn(`  ⚠️  [${current}/${total}] Empty file, skipping: ${fileName}`);
       return "empty";
     }
-    const cleanedText = cleanText(rawText);
+    const cleanedText = cleanDocument(rawText);
     if (cleanedText.length === 0) {
       console.warn(`  ⚠️  [${current}/${total}] No content after cleaning: ${fileName}`);
       return "empty";
@@ -40,6 +32,18 @@ function processFile(fileName, current, total) {
     console.error(`  ❌ [${current}/${total}] Error cleaning ${fileName}: ${err.message}`);
     return "error";
   }
+}
+
+/** Second pass: rejoin broken words, using the whole library as the dictionary. */
+function repairAll(cleanPaths) {
+  const texts = cleanPaths.filter((p) => fs.existsSync(p)).map((p) => [p, fs.readFileSync(p, "utf-8")]);
+  const docFreq = new Map();
+  for (const [, text] of texts) {
+    for (const w of new Set(text.toLowerCase().match(/[a-z]+/g) || [])) {
+      docFreq.set(w, (docFreq.get(w) || 0) + 1);
+    }
+  }
+  for (const [p, text] of texts) fs.writeFileSync(p, repairSplitWords(text, docFreq), "utf-8");
 }
 
 function processAll() {
@@ -69,6 +73,7 @@ function processAll() {
     else if (result === "skipped") skipped++;
     else errors++;
   });
+  repairAll(rawFiles.map((f) => path.join(PATHS.EXTRACTED, `${path.parse(f).name}_clean.txt`)));
   console.log("\n────────────────────────────────────────────");
   console.log(`✅ Preprocessing complete`);
   console.log(`   ${success} cleaned | ${skipped} skipped | ${errors} errors`);

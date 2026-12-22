@@ -3,14 +3,13 @@ const path = require("path");
 const { ensureDir, PATHS } = require("./utils");
 
 // ─── Chunk-size parameters ──────────────────────────────────────
-const MIN_CHUNK_LENGTH = 100;  // Minimum characters for a valid chunk
-const MAX_CHUNK_LENGTH = 600;  // Maximum characters for a chunk
-const TARGET_SENTENCES = 4;    // Ideal sentences per chunk (3–5)
-const MIN_SENTENCES    = 3;    // Minimum sentences per chunk
+const MIN_CHUNK_LENGTH = 60;   // Minimum characters for a valid chunk
+const MAX_CHUNK_LENGTH = 700;  // Maximum characters for a chunk
+const MIN_SENTENCES    = 2;    // Minimum sentences per chunk
 const MAX_SENTENCES    = 5;    // Maximum sentences per chunk
 
 // ─── Noise-detection thresholds ─────────────────────────────────
-const MAX_COMMA_COUNT      = 8;    // Chunks with > 8 commas are likely lists/index
+const MAX_COMMA_RATIO      = 0.045; // More commas than this per character → index page
 const MAX_DIGIT_RATIO      = 0.12; // If digits > 12% of total chars → noisy
 const MIN_AVG_WORD_LENGTH  = 2.5;  // Very short avg word length → abbreviation lists
 const MAX_REPETITION_RATIO = 0.45; // If > 45% of words are repeated → repetitive
@@ -54,7 +53,7 @@ function isNoisyChunk(text) {
   if (len > MAX_CHUNK_LENGTH * 2) return true; // abnormally long
   // 1. Too many commas (index/list indicator)
   const commaCount = (text.match(/,/g) || []).length;
-  if (commaCount > MAX_COMMA_COUNT) return true;
+  if (commaCount / len > MAX_COMMA_RATIO) return true;
   // 2. High digit ratio (page numbers, table data)
   const digitCount = (text.match(/\d/g) || []).length;
   if (len > 0 && digitCount / len > MAX_DIGIT_RATIO) return true;
@@ -99,52 +98,44 @@ function isNoisyChunk(text) {
 
 //  CHUNKING
 /**
- * Split text into meaningful, sentence-based chunks.
+ * Split a cleaned document into chunks of 2-5 whole sentences.
+ * A chunk never crosses a heading, and it remembers the heading it is under,
+ * so "Good sources: milk, curd" still counts as being about calcium.
  *
- * Strategy:
- * 1. Split entire text into sentences
- * 2. Group sentences into chunks of 3–5 sentences
- * 3. Respect character boundaries (100–600 chars)
- * 4. Filter out noisy/non-content chunks
- *
- * @param {string} text - cleaned text content
- * @returns {string[]} array of clean, readable text chunks
+ * @param {string} text - output of cleanDocument()
+ * @returns {Array<{heading: string, text: string}>}
  */
 function chunkText(text) {
   if (!text || text.trim().length === 0) return [];
-  // Step 1: Get all sentences
-  const sentences = splitIntoSentences(text);
-  if (sentences.length === 0) return [];
-  // Step 2: Group sentences into chunks (3–5 sentences, 100–600 chars)
-  const rawChunks = [];
-  let currentGroup = [];
-  let currentLength = 0;
-  for (const sentence of sentences) {
-    const sentenceLen = sentence.length;
-    // If adding this sentence would exceed MAX_CHUNK_LENGTH and we have
-    // enough sentences already, flush the current group
-    if (currentGroup.length >= MIN_SENTENCES &&
-        (currentLength + sentenceLen > MAX_CHUNK_LENGTH || currentGroup.length >= MAX_SENTENCES)) {
-      rawChunks.push(currentGroup.join(" "));
-      currentGroup = [];
-      currentLength = 0;
+  const chunks = [];
+  let heading = "";
+  let topic = "";
+  let group = [];
+  let length = 0;
+  const flush = () => {
+    const body = group.join(" ");
+    if (!isNoisyChunk(body)) chunks.push({ heading, text: body });
+    group = [];
+    length = 0;
+  };
+  for (const line of text.split("\n")) {
+    if (line.startsWith("# ")) {
+      if (group.length) flush();
+      const title = line.slice(2);
+      // "Method" alone says nothing, so keep the recipe or topic name with it
+      if (!/^(methods?|ingredients|preparation|rationale|procedure|introduction)$/i.test(title)) topic = title;
+      heading = title === topic ? title : `${topic} - ${title}`;
+      continue;
     }
-    currentGroup.push(sentence);
-    currentLength += sentenceLen + 1; // +1 for the joining space
-  }
-  // Flush remaining sentences
-  if (currentGroup.length > 0) {
-    const remaining = currentGroup.join(" ");
-    // If the leftover is too small, merge with the previous chunk
-    if (rawChunks.length > 0 && remaining.length < MIN_CHUNK_LENGTH) {
-      rawChunks[rawChunks.length - 1] += " " + remaining;
-    } else {
-      rawChunks.push(remaining);
+    for (const sentence of splitIntoSentences(line)) {
+      if (group.length >= MAX_SENTENCES ||
+          (group.length >= MIN_SENTENCES && length + sentence.length > MAX_CHUNK_LENGTH)) flush();
+      group.push(sentence);
+      length += sentence.length + 1;
     }
   }
-  // Step 3: Filter out noisy chunks
-  const cleanChunks = rawChunks.filter(chunk => !isNoisyChunk(chunk));
-  return cleanChunks;
+  if (group.length) flush();
+  return chunks;
 }
 
 //  PIPELINE — Process all extracted files
@@ -168,31 +159,25 @@ function processAll() {
   console.log(`📄 Found ${cleanFiles.length} cleaned file(s)\n`);
   const allChunks = [];
   const chunkSizes = [];
-  let totalRaw = 0;
-  let totalFiltered = 0;
   cleanFiles.forEach((file, fileIndex) => {
     const filePath = path.join(PATHS.EXTRACTED, file);
     const text = fs.readFileSync(filePath, "utf-8");
     const baseName = file.replace("_clean.txt", "");
-    // Get raw sentence count for stats
-    const rawSentences = splitIntoSentences(text);
-    totalRaw += rawSentences.length;
     const chunks = chunkText(text);
-    const rawChunkCount = text.split(/\n\n+/).filter(p => p.trim().length > 0).length;
-    totalFiltered += (rawChunkCount - chunks.length);
     chunks.forEach((chunk, chunkIndex) => {
       allChunks.push({
         id: `${baseName}_chunk_${chunkIndex}`,
-        text: chunk,
+        heading: chunk.heading,
+        text: chunk.text,
         source: baseName,
       });
-      chunkSizes.push(chunk.length);
+      chunkSizes.push(chunk.text.length);
     });
     console.log(`  [${fileIndex + 1}/${cleanFiles.length}] ${file} → ${chunks.length} chunks`);
   });
   fs.writeFileSync(
     PATHS.CHUNKS_FILE,
-    JSON.stringify(allChunks, null, 2),
+    JSON.stringify(allChunks),
     "utf-8"
   );
   const avgSize = chunkSizes.length > 0

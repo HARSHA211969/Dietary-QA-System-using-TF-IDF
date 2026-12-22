@@ -53,10 +53,10 @@ function truncate(str, len = 80) {
   return str.length > len ? str.slice(0, len) + "…" : str;
 }
 
-/** Format a confidence score as a percentage string */
+/** Format a match strength (0 to 1) as a percentage, never outside 0-100 */
 function formatScore(score) {
   if (score == null || isNaN(score)) return "N/A";
-  return (score * 100).toFixed(1) + "%";
+  return Math.round(Math.min(Math.max(score, 0), 1) * 100) + "% match";
 }
 
 // ═══════════════════ Character Counter ═══════════════════

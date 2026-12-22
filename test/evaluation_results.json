@@ -1,163 +1,403 @@
 {
-  "timestamp": "2026-04-05T19:10:49.884Z",
-  "total_questions": 15,
-  "correct": 15,
-  "accuracy_percent": 100,
-  "avg_score": 40.1328,
-  "min_score": 27.1,
-  "max_score": 61.065,
-  "threshold": 1,
-  "elapsed_seconds": 0.62,
-  "results": [
-    {
-      "question": "What is a balanced diet?",
-      "expected_keyword": "balanced",
-      "is_correct": true,
-      "score": 28.293959089863243,
-      "source": "12.Nutrition for Mother and Child",
-      "chunk_id": "12.Nutrition for Mother and Child_chunk_15",
-      "answer_preview": "balanced diet: n order to obtain adequate amounts of each of the different nutrients, our daily diet should include appropriate quantities of a variety of differ- ent foodstuffs. variety is of the gre",
-      "below_threshold": false
+  "timestamp": "2026-12-22T13:15:15.776Z",
+  "main": {
+    "answered_correctly": {
+      "passed": 14,
+      "total": 18
     },
-    {
-      "question": "What are the benefits of protein?",
-      "expected_keyword": "protein",
-      "is_correct": true,
-      "score": 30.65271062071526,
-      "source": "35.Protein Supplementation & Muscle Gain",
-      "chunk_id": "35.Protein Supplementation & Muscle Gain_chunk_37",
-      "answer_preview": "a recent retrospective analysis showed a breakpoint for the stimulation of mps when ingesting an isolated protein source at 0.24 g protein kg and 0.40 g protein kg in younger and older participants, r",
-      "below_threshold": false
+    "off_topic_refused": {
+      "passed": 5,
+      "total": 5
     },
-    {
-      "question": "Why is fiber important in a diet?",
-      "expected_keyword": "fiber",
-      "is_correct": true,
-      "score": 61.06504227994626,
-      "source": "18. Human-Nutrition(sec-2)",
-      "chunk_id": "18. Human-Nutrition(sec-2)_chunk_138",
-      "answer_preview": "i ndigestible means that i t survives digestion in the small intestine and reaches the large intestine. there are 3 major fiber classifications1: dietary f iber nondigestible carbohydrates and lignin ",
-      "below_threshold": false
+    "results": [
+      {
+        "question": "What is a balanced diet?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "A balanced diet is a wholesome and nutritionally adequate diet. It provides a variety of nutrients that perform a wide range of functions in the body. A balanced diet can be achieved by eating diverse foods since there is no single food item with all the essential nutrients.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.8397099480184887
+      },
+      {
+        "question": "What are the benefits of protein?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Proteins are essential for many functions such as making enzymes, hormones, cell membrane components and carrier proteins such as hemoglobin (carries oxygen to tissues). Proteins are also required to replace tissues that are broken down. In addition to the above, growing children require dietary protein for growth to build muscles and bones.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.9021754617725738
+      },
+      {
+        "question": "Why is fiber important in a diet?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Diets rich in fibre reduce glucose and lipids in blood, and improves insulin sensitivity. It also increases the bulk of the stools.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.6740829240971042
+      },
+      {
+        "question": "What are vitamins and why are they important?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Vitamins are organic compounds with regulatory functions. They are required (usually in small quantities) in the diet because of the inability to synthesize them. Thus, vitamins are \"essential,\" with inadequate consumption causing specific syndromes or manifestations.",
+        "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
+        "match_strength": 0.8125455397392284
+      },
+      {
+        "question": "What is calorie intake?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "Calories are healthy only when accompanied by vitamins, minerals and fibre.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.6804821897141283
+      },
+      {
+        "question": "What foods are rich in iron?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "In considering iron of iron from the composite diet is more than from the foods because of profound interaction between foods in influencing iron Rich sources of iron are cereals, millets, pulses, green leafy vegetables.",
+        "source": "4.Nutritive Value of Indian Foods – C. Gopalan",
+        "match_strength": 0.7519504427381207
+      },
+      {
+        "question": "What are the benefits of whole grains?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Whole grains are a good source of thiamin, their germ is rich in vitamin E and they contain significant amounts of minerals especially potassium, phosphorus, magnesium, iron, and zinc. However, the net contribution of cereals to mineral intake may be less than anticipated because phytate in the outer bran layers binds some minerals and inhibits their absorption. Bioavailability of minerals is better from refined products but because the mineral content is less, overall more minerals will be provided by whole grains.",
+        "source": "21.Essentials of Human Nutrition – Jim Mann",
+        "match_strength": 0.8136400070299794
+      },
+      {
+        "question": "How does sugar affect health?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Consuming free sugars increases the risk of dental caries (tooth decay). Excess calories from foods and drinks high in free sugars also contribute to unhealthy weight gain, which can lead to overweight and obesity. Recent evidence also shows that free sugars influence blood pressure and serum lipids, and suggests that a reduction in free sugars intake reduces risk factors for cardiovascular diseases (13).",
+        "source": "20.healthy-diet-fact-sheet",
+        "match_strength": 0.5572879804158478
+      },
+      {
+        "question": "What are healthy fats?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "Fats are essential for meeting some of the nutritional needs like essential fatty acids (linoleic n-6 and alpha-linolenic n-3) and serve as rich sources of energy. Therefore, fats should be consumed, in moderation.",
+        "source": "23.Basics of Nutrition NIN",
+        "match_strength": 0.8243299260995639
+      },
+      {
+        "question": "What is the role of calcium in the body?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Calcium is an integral component of the skeleton which provides both structure and a reservoir of calcium for other essential calcium-dependent functions. These functions include skeletal and smooth muscle contraction, nerve conduction, and intracellular signaling.",
+        "source": "31.IOC Sports Nutrition Guide",
+        "match_strength": 0.8950417252618195
+      },
+      {
+        "question": "What are carbohydrates and their function?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Carbohydrates are the most abundant macronutrient in the food supply and provide the majority of dietary energy. Grain products are the primary source of dietary carbohydrate, followed by sugar and sweeteners.",
+        "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
+        "match_strength": 0.8156301605400809
+      },
+      {
+        "question": "How much water should one drink daily?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "A normal healthy person needs to drink about 8 glasses (2 litre) of water per day.",
+        "source": "23.Basics of Nutrition NIN",
+        "match_strength": 0.7445426933242554
+      },
+      {
+        "question": "What foods help with weight loss?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "What is a vegetarian diet?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Vegetarianism is often practiced in India on religious grounds. Since vitamin B is present only in foods of animal origin, vegetarians should ensure an adequate consumption of milk. During certain illnesses like measles and diarrhea, dietary restriction is practiced.",
+        "source": "23.Basics of Nutrition NIN",
+        "match_strength": 0.67886339287454
+      },
+      {
+        "question": "What are the benefits of fruits and vegetables?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Green leafy vegetables, other vegetables and fresh fruits are treasure trove of several minerals and vitamins and hence, protect from diseases Iron Vitamin A.",
+        "source": "23.Basics of Nutrition NIN",
+        "match_strength": 0.6904708247123491
+      },
+      {
+        "question": "What is the dietary source of Vitamin C?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Vitamin C is abundantly available in fresh citrus fruits, guava, amla and certain vegetables such as tomatoes. Vitamin C is an essential nutrient required for healthy bones and teeth.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.707536148656728
+      },
+      {
+        "question": "What foods are rich in Vitamin D?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "The largest quantities of vitamin D are found in fatty fish (and their oils) such as swordfish, salmon, tuna, and sardines.",
+        "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
+        "match_strength": 0.7215357450769879
+      },
+      {
+        "question": "What should a diabetic person eat?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "EASD recommendationSodium: As in the general population, people with diabetes should be advised to restrict salt intake to under 6 g/day. There may be value in further restriction for those with elevated blood pressure. CommentFor most minerals there are no grounds for recommendations which differ from those for the general population but the importance of hypertension in diabetes justifies special mention of sodium.",
+        "source": "21.Essentials of Human Nutrition – Jim Mann",
+        "match_strength": 0.565648213842128
+      },
+      {
+        "question": "Who won the cricket world cup?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "What is the capital of France?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "How do I fix my car engine?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "Tell me a joke",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "Which is the best laptop to buy?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      }
+    ]
+  },
+  "holdout": {
+    "answered_correctly": {
+      "passed": 10,
+      "total": 16
     },
-    {
-      "question": "What are vitamins and why are they important?",
-      "expected_keyword": "vitamin",
-      "is_correct": true,
-      "score": 27.099953959838913,
-      "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
-      "chunk_id": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr_chunk_2130",
-      "answer_preview": "wcn 02-200-203 321 9 water-soluble vitamins learning objectives 9.1 identify particularly good food sources of the water-soluble vitamins. 9.2 explain how the water-soluble vitamins are digested, abso",
-      "below_threshold": false
+    "off_topic_refused": {
+      "passed": 8,
+      "total": 8
     },
-    {
-      "question": "What is calorie intake?",
-      "expected_keyword": "calorie",
-      "is_correct": true,
-      "score": 48.92576319441764,
-      "source": "30.NSS Nutritional Intake  (Urban vs RuralFood habbits)",
-      "chunk_id": "30.NSS Nutritional Intake  (Urban vs RuralFood habbits)_chunk_69",
-      "answer_preview": "eight pcu calorie intake levels have been created for presenting the estimated distributions. in the distributions of estimated persons and households by calorie intake level per consumer unit per die",
-      "below_threshold": false
-    },
-    {
-      "question": "What foods are rich in iron?",
-      "expected_keyword": "iron",
-      "is_correct": true,
-      "score": 52.10225657735043,
-      "source": "21.Essentials of Human Nutrition – Jim Mann",
-      "chunk_id": "21.Essentials of Human Nutrition – Jim Mann_chunk_541",
-      "answer_preview": "iron supply is influenced by the amount and the type of iron in food and the combination of various inhibitors and promoters of iron bioavailability. these requirements are buffered by iron available ",
-      "below_threshold": false
-    },
-    {
-      "question": "What are the benefits of whole grains?",
-      "expected_keyword": "grain",
-      "is_correct": true,
-      "score": 28.336831969289985,
-      "source": "1.Dietary Guidelines for Indians (2024)",
-      "chunk_id": "1.Dietary Guidelines for Indians (2024)_chunk_272",
-      "answer_preview": "method for sprouting the common procedure for sprouting grains and legumes at households is given below: place the cleaned grains in a strainer, rinse well, and drain the water. soak the grains in a b",
-      "below_threshold": false
-    },
-    {
-      "question": "How does sugar affect health?",
-      "expected_keyword": "sugar",
-      "is_correct": true,
-      "score": 36.11974700662863,
-      "source": "1.Dietary Guidelines for Indians (2024)",
-      "chunk_id": "1.Dietary Guidelines for Indians (2024)_chunk_319",
-      "answer_preview": "for example, monosaccharides are simple sugars with single sugar molecules such as glucose or fructose in fruits. disaccharides are two simple sugar molecules like sucrose (sugar) or lactose in milk. ",
-      "below_threshold": false
-    },
-    {
-      "question": "What are healthy fats?",
-      "expected_keyword": "fat",
-      "is_correct": true,
-      "score": 47.759822011981974,
-      "source": "book1",
-      "chunk_id": "book1_chunk_36",
-      "answer_preview": "there are four major types of fats: monounsaturated fats and polyunsaturated fats are known as the good fats because they are good for your heart, your cholesterol, and your overall health. saturated ",
-      "below_threshold": false
-    },
-    {
-      "question": "What is the role of calcium in the body?",
-      "expected_keyword": "calcium",
-      "is_correct": true,
-      "score": 41.36902241908528,
-      "source": "21.Essentials of Human Nutrition – Jim Mann",
-      "chunk_id": "21.Essentials of Human Nutrition – Jim Mann_chunk_489",
-      "answer_preview": "8.1.4calcium balance and absorption if more calcium is retained than excreted a person is said to be in positive calcium balance. negative calcium balance occurs if more calcium is excreted than inges",
-      "below_threshold": false
-    },
-    {
-      "question": "What are carbohydrates and their function?",
-      "expected_keyword": "carbohydrate",
-      "is_correct": true,
-      "score": 34.634827206874,
-      "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
-      "chunk_id": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr_chunk_435",
-      "answer_preview": "carbohydrates are constructed from carbon, oxygen, and hydrogen atoms that occur in a proportion that approximates that of a hydrate of carbon, (c h 2 o)n, accounting for the term carbohydrate. more p",
-      "below_threshold": false
-    },
-    {
-      "question": "How much water should one drink daily?",
-      "expected_keyword": "water",
-      "is_correct": true,
-      "score": 36.7008655913898,
-      "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
-      "chunk_id": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr_chunk_3291",
-      "answer_preview": "beverages and foods are the major sources of water to the body and are needed to replace its losses. water from the ingestion of beverages usually contributes about 75 80 of intake and water from food",
-      "below_threshold": false
-    },
-    {
-      "question": "What foods help with weight loss?",
-      "expected_keyword": "weight",
-      "is_correct": true,
-      "score": 39.02398668739093,
-      "source": "31.IOC Sports Nutrition Guide",
-      "chunk_id": "31.IOC Sports Nutrition Guide_chunk_3141",
-      "answer_preview": "rapid versus gradual weight loss gradual weight loss techniques are promoted during the pre-competition time ( 1.0 kg bw loss week) to promote loss of body fat and maintenance of lbm, allowing possibl",
-      "below_threshold": false
-    },
-    {
-      "question": "What is a vegetarian diet?",
-      "expected_keyword": "vegetarian",
-      "is_correct": true,
-      "score": 35.13463441163263,
-      "source": "31.IOC Sports Nutrition Guide",
-      "chunk_id": "31.IOC Sports Nutrition Guide_chunk_1881",
-      "answer_preview": "again, the authors con- cluded that, as no differences were found between the groups, consuming a vegetarian diet does not impair human performance. lastly, raben et al. (1992) studied the effects of ",
-      "below_threshold": false
-    },
-    {
-      "question": "What are the benefits of fruits and vegetables?",
-      "expected_keyword": "fruit",
-      "is_correct": true,
-      "score": 54.7730574977936,
-      "source": "23.Basics of Nutrition NIN",
-      "chunk_id": "23.Basics of Nutrition NIN_chunk_133",
-      "answer_preview": "methods and development. who, geneva 2006 guideline 6 why should we eat vegetables fruits what functions do these nutrients and special factors in vegetables fruits perform in our body eat plenty of v",
-      "below_threshold": false
-    }
-  ]
+    "results": [
+      {
+        "question": "What causes scurvy?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "An inadequate intake of vitamin C results in the deficiency condition called scurvy. Scurvy is typically manifested when the total body vitamin C pool falls below about 300 mg and plasma vitamin C concentrations drop to less than about 0.2 mg/dL. Scurvy may develop in as little as 1 month with vitamin C intakes less than 10 mg daily, but the condition is more likely to occur with an inadequate vitamin C intake for a duration of at least 4-6 months.",
+        "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
+        "match_strength": 0.6069698010081364
+      },
+      {
+        "question": "What is anaemia?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Types of Anaemia There are several types and classifications of anaemia. The occurrence of anaemia is due to the various red cell defects such as production defect (aplastic anaemia), maturation defect (megaloblastic anaemia), defects in haemoglobin synthesis (iron deficiency anaemia), genetic defects of haemoglobin maturation (thalassaemia) or due to the synthesis of abnormal haemoglobin (haemoglobinopathies, sickle cell anaemia and thalassaemia) and physical loss of red cells.",
+        "source": "13.Therapeutic_diet_to_control_diseases",
+        "match_strength": 0.7531790858298884
+      },
+      {
+        "question": "Which foods contain omega-3 fatty acids?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Flax seeds are rich source of omega-3 fatty acids. It reduces the risk of cancer. Rich in dietary fiber, improves cholesterol, lowers blood pressure, keep hunger at bay, which may aid weight management.",
+        "source": "7.Compendium of Nutritional Data",
+        "match_strength": 0.5578543057799707
+      },
+      {
+        "question": "Why is breast milk good for babies?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Breast-milk contains all essential nutrients needed for the infant; it provides the best nutrition and protects the infant from infections. Breast-milk is a natural food and is more easily digested and absorbed by the infant as compared to formula milk prepared from other sources. Colostrum, which is the milk secreted during the first 3- 4 days after child birth, is rich in proteins, minerals, vitamins especially vitamin A and antibodies.",
+        "source": "23.Basics of Nutrition NIN",
+        "match_strength": 0.6771349820338869
+      },
+      {
+        "question": "What are the symptoms of vitamin A deficiency?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "Vitamin A deficiency is characterized by multiple signs and symptoms.",
+        "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
+        "match_strength": 0.6284450619009139
+      },
+      {
+        "question": "How can salt intake be reduced?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "What is the glycemic index?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "The glycemic index is the relative change in blood glucose after consumption of 50 g of carbohydrate in a test food compared to 50 g of carbohydrates of ar eference food (white bread or glucose).",
+        "source": "18. Human-Nutrition(sec-2)",
+        "match_strength": 0.7397537983509247
+      },
+      {
+        "question": "What foods are good sources of calcium?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Milk, curd, sesame seeds, ragi and GLVs like amaranth are good sources of calcium. Regular exercise reduces calcium loss and strengthens bones. Exposure to sunlight (about 30 minutes preferably between 11.00 am to 2.00 pm) maintains vitamin D status which helps in calcium absorption.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.7117857091195974
+      },
+      {
+        "question": "What are the benefits of millets?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Foxtail millet is rich in Vitamin B12, which is essential for maintaining a healthy heart, smooth functioning of the nervous system, and in general good for skin and hair growth. Foxtail millet's nutritious content has made it a vital ingredient in Chinese noodle preparation, nourishing gruel or soup, manufacturing alcoholic beverages, cereal porridges, and pancakes. Foxtail millet grain is typically cooked whole like rice (millet rice) or ground into a meal.",
+        "source": "27.MOA_Millets_Booklet_Final_24_Nov_2023",
+        "match_strength": 0.8858763332784082
+      },
+      {
+        "question": "Is butter bad for the heart?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "What does iodine deficiency cause?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "3Iodine deficiency leads to goitre (enlargement of thyroid gland) 3Lack of iodine in the water and diet is the main cause of iodine deficiency disorders. 3Iodine deficiency during pregnancy results in still births, abortions and cretinism. 3Use of iodized salt ensures adequate iodine intake.",
+        "source": "23.Basics of Nutrition NIN",
+        "match_strength": 0.652718274191495
+      },
+      {
+        "question": "What should pregnant women eat?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "For overweight pregnant women: Added sugars should be avoided. Refined cereals and edible oil intake should be reduced.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.6185517890610623
+      },
+      {
+        "question": "What is BMI?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "BMI is the ratio of weight and height, which estimates total body mass and correlates highly with the percentage of body fat. It is computed by dividing the weight in kilograms by the square of the height in meters [BMI=Weight (Kg)÷Height (M)]. The ideal ranges of weights for a given height are provided by WHO which is useful for categorizing persons as normal (ideal), undernourished and overweight or obese.",
+        "source": "1.Dietary Guidelines for Indians (2024)",
+        "match_strength": 0.8326635137012451
+      },
+      {
+        "question": "What are probiotics?",
+        "off_topic": false,
+        "passed": false,
+        "answer": "At present, probiotics are mostly consumed as yogurt with live cultures and as fermented or cultured milk and milk products (such as buttermilk and kefir).",
+        "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
+        "match_strength": 0.7035599065978297
+      },
+      {
+        "question": "What is osteoporosis?",
+        "off_topic": false,
+        "passed": true,
+        "answer": "Osteoporosis is diagnosed with a T score greater than 2.5 standard deviations below the bone mineral density of young adults. Alternately, osteoporosis may be diagnosed with the presence of a fragility fracture or a vertebral compression fracture. Osteopenia is diagnosed with a T score of -1 to -2.49. For every 1 standard deviation below the mean, the risk of fracture doubles.",
+        "source": "19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr",
+        "match_strength": 0.7052986146489151
+      },
+      {
+        "question": "can i eat rice at night",
+        "off_topic": false,
+        "passed": false,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "How do I repair a leaking tap?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "Who is the president of the United States?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "What is the best programming language to learn?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "When does the next train to Mumbai leave?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "Who directed the movie Titanic?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "How far is the moon from the earth?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "What is the price of gold today?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      },
+      {
+        "question": "How do I reset my email password?",
+        "off_topic": true,
+        "passed": true,
+        "answer": "Information not available in the provided documents. Try rephrasing your question or using different keywords.",
+        "source": null,
+        "match_strength": null
+      }
+    ]
+  }
 }
