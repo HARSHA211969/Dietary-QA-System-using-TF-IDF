@@ -8,12 +8,12 @@
   <br><br>
   <p><b>Submitted by:</b></p>
   <p>P. Thrivikram</p>
-  <p>S. Abdul Sam</p>
-  <p>A. Guru Sai Harshai</p>
+  <p>S. Abdul Sami</p>
+  <p>A. Guru Sai Harsha</p>
   <p>U. Karthikeya</p>
   <br><br>
   <p><b>Under the Guidance of:</b></p>
-  <p>Dr. Krishnedu Ghosh</p>
+  <p>Dr. Krishnendu Ghosh</p>
   <br><br>
   <p><b>Academic Year:</b></p>
   <p>2025–2026</p>
@@ -47,13 +47,13 @@
 
 ## 2. Abstract
 
-Providing accurate and personalized dietary guidance generally requires significant manual effort or relies on broad, generic internet searches that lack verifiable sourcing. This project introduces a Document-Grounded Dietary Question Answering (QA) System designed to retrieve precise nutritional and dietary answers exclusively from a curated dataset of over 45 academic dietary books. The system is built upon classical Information Retrieval (IR) algorithms, leveraging Term Frequency-Inverse Document Frequency (TF-IDF) rather than adopting opaque neural architectures. By formulating a rigorous pipeline that involves PDF content extraction, sentence-based chunking, advanced text preprocessing, and readability-aware ranking, the system provides correct, explainable, and source-mapped answers. The approach significantly mitigates the issue of hallucination prevalent in ungrounded conversational agents. Evaluation results demonstrate improved answer quality, concise responsiveness to user queries, and an ability to effectively filter out document noise, such as indexes and publisher notes. 
+Providing accurate and personalized dietary guidance generally requires significant manual effort or relies on broad, generic internet searches that lack verifiable sourcing. This project introduces a Document-Grounded Dietary Question Answering (QA) System designed to retrieve precise nutritional and dietary answers exclusively from a curated dataset of 46 searchable dietary and nutrition documents. The system is built upon classical Information Retrieval (IR) algorithms, leveraging Term Frequency-Inverse Document Frequency (TF-IDF) rather than adopting opaque neural architectures. By formulating a rigorous pipeline that involves PDF content extraction, text cleaning, sentence-based chunking, cosine-similarity retrieval and rule-based sentence selection, the system returns explainable answers quoted from a named source. Because answers are extracted rather than generated, the system does not invent text, although it can still select a passage that is incomplete or does not fit the question. In testing, it answered 14 of 18 questions correctly on the main set and 10 of 16 on a held-out set, and refused all 13 off-topic questions. The system is available at https://dietary-qa-system.vercel.app.
 
 ## 3. Introduction
 
 Dietary guidance is essential for maintaining health, preventing nutrition-related diseases, and ensuring well-being. Individuals often seek specific dietary information to address medical conditions, lifestyle choices, or general nutritional awareness. However, generic search engines and traditional rule-based systems face significant limitations when addressing these needs. Generic systems often retrieve conflicting, unverified, or overly generalized information that is disconnected from authoritative source material. 
 
-There is a pressing need for document-grounded question-answering systems capable of anchoring their responses strictly to trusted domain literature. By analyzing and extracting information purely from vetted dietary books, users are guaranteed a verifiable tracing of their nutritional inquiries. The proposed system employs an explainable Information Retrieval pipeline using classical NLP techniques. This ensures the output is predictable, accurate, and completely grounded in the provided contextual literature without hallucinating unverified dietary advice.
+There is a pressing need for document-grounded question-answering systems capable of anchoring their responses strictly to trusted domain literature. By analyzing and extracting information purely from vetted dietary books, users can trace every answer to its source document. The proposed system employs an explainable Information Retrieval pipeline using classical NLP techniques. This keeps the output predictable and grounded in the provided literature. It does not guarantee that every answer is correct, and the system is not a substitute for medical advice.
 
 ## 4. Problem Statement
 
@@ -65,7 +65,7 @@ To design and develop a classical NLP-based Question Answering system that accur
 - To design a robust data extraction and text preprocessing pipeline that sanitizes unstructured PDF content.
 - To implement TF-IDF indexing for accurate context retrieval matching user queries.
 - To refine the answer generation process through sentence-based chunking, relevance scoring, and readability selection.
-- To build a highly explainable system where answers are strictly factual and traced directly to the original texts.
+- To build a highly explainable system where answers are quoted from, and traced directly to, the original texts.
 
 ## 6. Literature Survey
 
@@ -78,96 +78,122 @@ To design and develop a classical NLP-based Question Answering system that accur
 The core architecture resembles a sequential data processing pipeline spanning from raw data ingest to final answer retrieval. 
 
 ```text
-[ Raw PDF dietary books (45+) ]
+[ Raw PDF dietary documents (47) ]
             │
             ▼
-[ PDF Text Extraction ] ────► Removes images / visual formatting
+[ PDF Text Extraction ] ────► pdf-parse; one scanned leaflet read with OCR
             │
             ▼
-[ Text Preprocessing ] ─────► Lowercasing, stop-word removal, noise stripping
-            │                 (Removal of indexes, Table of Contents)
+[ Text Cleaning ] ──────────► Removes page headers and page numbers,
+            │                 rejoins broken words, marks headings
             ▼
-[ Sentence-Based Chunking ] ► Segregates content into manageable logical chunks
+[ Sentence-Based Chunking ] ► 2-5 whole sentences, kept with their heading
             │
             ▼
-[ TF-IDF Vectorization ] ───► Creates matrix mapping vocabulary terms to documents
+[ TF-IDF Index ] ───────────► Stop-word removal, stemming, inverted index
             │
             ▼
-[ User Query Input ] ───────► Query tokenization and preprocessing
+[ User Question ] ──────────► Off-topic check, then the same tokenization
             │
             ▼
-[ Cosine Similarity Scoring]► Measures query vector distance against chunks
+[ Cosine Similarity ] ──────► Selects the 80 most similar chunks
             │
             ▼
-[ Answer Ranking ] ─────────► Evaluates sentence relevance and readability
+[ Sentence Scoring ] ───────► Coverage, similarity, fit to the question type
             │
             ▼
-[ Final Answer Output ] ────► Extracted, concise dietary sentence returned to user
+[ Final Answer or Refusal ] ► Quoted sentences, source and match strength
 ```
 
 ## 8. Methodology
 
 ### 8.1 Data Collection
-The primary dataset consists of more than 45 authoritative books regarding nutrition, clinical dietetics, and human metabolism, entirely in PDF format. These documents serve as the undisputed source of truth grounding the query system.
+The dataset consists of 47 PDF documents on nutrition, clinical dietetics, recipes and human metabolism. Of these, 45 contain machine-readable text. The other two are scans: *Low Cost Nutritious Recipes* was read with optical character recognition (OCR) and added, apart from one recipe that OCR could not read reliably. The *Indian Food Composition Tables* (IFCT 2017) are not searchable, because OCR mixed up the columns of their number tables and could have paired a food with the wrong value. The searchable library therefore holds 46 documents.
 
 ### 8.2 Text Extraction
-The system digests PDF binaries utilizing robust extraction libraries (e.g., pdf-parse), effectively stripping all graphical components, unreadable objects, and pagination metadata, yielding raw, UTF-8 encoded text sequences.
+Text is extracted from each PDF with the `pdf-parse` library and stored as UTF-8 text files. Images and visual layout are discarded.
 
 ### 8.3 Preprocessing
-Text undergoes systematic cleaning. Stop-words, special characters, numerical tables, and structural elements (like publisher notes) are pruned. The removal of trailing blank lines and HTML/symbolic noise ensures the index operates strictly over human-readable linguistic content.
+The cleaning step removes page numbers, control characters and headers that repeat across pages. It rejoins words split at line ends or by stray spaces, and marks lines that look like headings. Capital letters, percentages and units are kept, because answers are quoted directly from this text. Stop words are not removed here; this happens only when the text is indexed.
 
 ### 8.4 Chunking
-Instead of evaluating entire pages or chapters—which could dilute the specificity of retrieved answers—the text is intelligently segmented. The chunking module uses sentence boundary detection to separate content. Crucially, improvements have been added to filter out noise, actively discarding chunks heavily comprised of numbers, bibliographic references, or alphabetical index pages, ensuring that these non-informative chunks do not populate the database.
+The cleaned text is divided into chunks of up to five whole sentences, normally at least two. A chunk never crosses a heading, and it stores the heading it appears under. Chunks that look like indexes, number tables or reference lists are discarded, using limits on digits, commas, repetition and word length. This produces 26,070 chunks.
 
 ### 8.5 TF-IDF Indexing
-Using the `natural` language processing library, the processed sentence chunks are converted into numerical vectors. Term Frequency (how often words appear in a chunk) multiplied by Inverse Document Frequency (how rare words are globally across the entire corpus) creates a weighted index capable of distinguishing specific dietary terms naturally.
+Each chunk is lowercased, tokenized and stripped of stop words. British and American spellings are unified (for example, *fibre* and *fiber*), and words are reduced to their stems with the Porter stemmer from the `natural` library. Terms such as *vitamin C* are kept as a single unit. Each term is weighted by (1 + log TF) × IDF, and words in a chunk's heading count twice. The weights are held in an inverted index built in memory when the program starts.
 
 ### 8.6 Query Processing
-User questions undergo the exact same preprocessing logic applied to the training dataset. The query is lowercased, lemmatized, tokenized, and stripped of non-essential words so that the system vectorizes only the semantically significant vocabulary terms.
+A question is tokenized and stemmed in the same way as the documents. If it contains no word from a list of food and nutrition terms, it is refused as off-topic. Words that only express what is being asked, such as *benefits* or *rich in*, are not searched for. They are used to recognise the type of question, for example a definition, food source, amount, cause, reason or recipe.
 
 ### 8.7 Answer Retrieval and Ranking
-The vectorized user query is compared against the pre-calculated corpus vectors using Cosine Similarity metrics. The highest-scoring text segment represents the primary context chunk. Secondary improvements within the ranking module include evaluating readability scoring and sentence formulation, ensuring that the highest-ranking sentence is returned cleanly instead of an abruptly cut-off fragment.
+The question vector is compared with the chunk vectors using cosine similarity, and the 80 most similar chunks are kept. Every readable sentence in these chunks is then scored on:
+
+- the share of the question's words that it covers, weighted by rarity;
+- the cosine similarity of its chunk;
+- whether it reads like an answer to that type of question;
+- penalties for fragments, run-together headings, and passages about groups the question did not mention, such as athletes or infants.
+
+The best sentence is returned with up to two sentences that follow it; for recipes, the steps are returned. If the best match is below 50%, the system refuses to answer. The displayed *match strength* (0-100%) describes how well the words match. It is not the probability that the answer is correct.
 
 ## 9. Implementation Details
 
-- **Programming Environment:** Back-end developed using Node.js acting as a server and pipeline orchestrator.
-- **NLP Libraries:** Utilizing the `natural` library for basic TF-IDF indexing, stemming, and vectorization. Specialized sentence tokenizers process chunks precisely.
-- **File Parsing:** Tools handling raw buffer streams convert the `45+` PDFs into a machine-readable string format efficiently using internal filesystem mapping.
-- **Folder Structure:** The data is segregated between raw inputs (`/data/pdfs`), processed and indexed storage files (`/data/indices`), algorithmic processing logic code (`/src/nlp`), and server interfaces (`/src/api`).
+- **Programming Environment:** Node.js, with an Express web server and a plain HTML, CSS and JavaScript page.
+- **NLP Libraries:** The `natural` library provides the Porter stemmer. The TF-IDF index, cosine similarity and sentence scoring are implemented in the project.
+- **File Parsing:** `pdf-parse` extracts the text of the PDF files.
+- **Folder Structure:** Input PDFs are in `data/raw`, extracted and cleaned text in `data/extracted`, and the chunks in `data/processed/chunks.json`. Source code is in `src`, the web page in `public`, and the test questions and results in `test`.
+- **Deployment:** The system runs on Vercel at https://dietary-qa-system.vercel.app. The source code is at https://github.com/HARSHA211969/Dietary-QA-System-using-TF-IDF.
 
 ## 10. Results and Evaluation
 
-The system was evaluated primarily on Answer Relevance and Context Accuracy via manual inspection of varied query sets. Due to algorithmic improvements in chunking, the query relevance drastically improved because index-like data was eliminated from the scoring race.
+The evaluation tests the final answer shown to the user. A dietary question passes if it is answered and the answer contains the expected facts. An off-topic question passes if it is refused. The main set was used while improving the system. The held-out set was written before the improvements and was not used for tuning.
 
-**Example Query:** *What is the dietary source of Vitamin C?*
-**System Answer:** *Citrus fruits, tomatoes, and potatoes are major dietary sources of Vitamin C, though significant amounts are also found in leafy greens.*
+| Question set | Measure | Earlier version | Current version |
+|---|---|---|---|
+| Main | Answered correctly | 5 of 18 | 14 of 18 |
+| Main | Off-topic refused | 0 of 5 | 5 of 5 |
+| Held-out | Answered correctly | 8 of 16 | 10 of 16 |
+| Held-out | Off-topic refused | 0 of 8 | 8 of 8 |
 
-The incorporation of sentence-level answer selection ensured that responses are self-contained statements rather than jumbled paragraph fragments, indicating a high degree of extractive readability.
+An earlier evaluation reported 100% on 15 questions. It only checked that a keyword from the question appeared in the retrieved passage, so it did not measure whether the question was answered. It has been replaced by the stricter test above.
+
+**Example question:** *What is the dietary source of Vitamin C?*  
+**System answer:** *Vitamin C is abundantly available in fresh citrus fruits, guava, amla and certain vegetables such as tomatoes. Vitamin C is an essential nutrient required for healthy bones and teeth.*  
+**Source:** 1.Dietary Guidelines for Indians (2024) (match strength 71%)
+
+**Example question:** *What foods are rich in Vitamin D?*  
+**System answer:** *The largest quantities of vitamin D are found in fatty fish (and their oils) such as swordfish, salmon, tuna, and sardines.*  
+**Source:** 19.Advanced Nutrition and Human Metabolism by Sareen S. Gropper, Jack L. Smith, Timothy P. Carr (match strength 72%)
+
+**Errors observed:** The answers on calorie intake, healthy fats, diet for diabetes, symptoms of vitamin A deficiency, food in pregnancy and probiotics were incorrect or incomplete. Four genuine dietary questions were refused because the match was too weak: foods for weight loss, reducing salt intake, butter and heart health, and eating rice at night. Because the test looks for expected words, some answers that pass are only partly satisfactory.
 
 ## 11. Challenges Faced
 
-1. **Noisy PDF Data:** The source books contained substantial noise, such as headers, footers, charts, and copyright pages. This created erratic vector data if not correctly filtered, leading to incorrect term-matching. This was fully solved by creating regex patterns and index pruning functions.
+1. **Noisy PDF Data:** The source books contained substantial noise, such as headers, footers, charts, and copyright pages. This created erratic vector data if not correctly filtered, leading to incorrect term-matching. Pattern-based cleaning and filtering removed most of this noise, although some broken text remains.
 2. **Index Pages Affecting Retrieval:** Text chunks originating from the 'Glossary' or 'Index' of a book often garnered high similarity scores due to keyword spamming (e.g., "Vitamin C...... pg 34, 38, 59"). These were addressed by validating and filtering chunks that lacked proper sentence structure or grammar.
-3. **Poor Initial Answers:** Traditional TF-IDF often returns multi-sentence paragraphs where the direct answer is buried. By restricting document granularity down to concise sentence-based limits and validating readability, the system learned to isolate accurate answers.
+3. **Poor Initial Answers:** Traditional TF-IDF often returns multi-sentence paragraphs where the direct answer is buried. Scoring individual sentences by how well they fit the type of question improved this considerably.
+4. **Misleading Evaluation:** The first test checked only for a keyword and gave 100%. Testing the final answers, with off-topic and held-out questions, showed the real performance.
+5. **Off-Topic Questions:** The first version answered every question, even about sport or geography. A nutrition word list and a minimum match strength now guard against this.
 
 ## 12. Limitations
 
 - **TF-IDF Limitations:** Because TF-IDF is built upon direct word matching rather than an understanding of language, synonym mapping and conceptual inquiries (e.g., phrasing a condition as a symptom instead of its medical name) can result in missed connections.
 - **No Semantic Understanding:** The model does not "comprehend" dietetics. It calculates mathematical distributions of text strings. It cannot synthesize multiple sources to create a summarized response; it simply excerpts facts.
-- **Dataset Dependency:** The system is completely restricted to the 45+ dietary books input into it. If a user asks a question regarding a subject excluded from the corpus, the system cannot safely return a valid response.
+- **Dataset Dependency:** The system can only answer from the 46 searchable documents. The Indian Food Composition Tables (IFCT 2017) are not among them.
+- **Answer Accuracy:** Some answers are incomplete or miss the point, and some valid questions are refused. The system does not provide medical advice.
 
 ## 13. Future Work
 
-- **Better Ranking Algorithm Check:** Transitioning the pure Cosine Similarity model towards a BM25 ranking algorithm to refine relevance scoring mechanisms with varying document lengths.
+- **Better Ranking Algorithm Check:** Comparing the present cosine similarity ranking with a BM25 ranking algorithm, which handles varying passage lengths differently.
+- **Food Composition Tables:** Converting the IFCT 2017 tables into structured, checked data so that nutrient values can be looked up reliably.
 - **Expansion of Corpus:** Introducing a larger and more granular dataset featuring recent academic research papers to provide users with up-to-date and specialized clinical dietary facts.
-- **Synonym Handlers:** Adding a query expansion module to map common layman terms to medical and scientific vocabulary automatically before executing the vector search.
+- **Synonym Handlers:** Extending the small built-in list of equivalent words to map more common layman terms to medical and scientific vocabulary before the search.
 
 ## 14. Conclusion
 
-The "Dietary-QA-System-using-TF-IDF" demonstrates that functional, transparent, and accurate Question Answering mechanisms do not strictly require heavy neural or deep learning models for domain-specific deployments. By successfully extracting, processing, indexing, and ranking content from over 45 complex PDF books utilizing robust text-processing algorithms, the problem of uncontrolled hallucination was eliminated. The system directly roots its knowledge entirely within factual dietary literature, guaranteeing highly verifiable outputs through an explainable architecture. 
+The "Dietary-QA-System-using-TF-IDF" shows that a transparent question answering system for a specific domain can be built without neural or deep learning models. It extracts, cleans, indexes and ranks the content of 46 documents, quotes its answers directly, and names the source of each one. It refused every off-topic question in the tests and answered most dietary questions correctly, but not all of them. The results also show the limits of word matching and the importance of testing the final answers rather than the retrieved passages.
 
 ## 15. References
 
 1. Salton, G., & Buckley, C. (1988). *Term-weighting approaches in automatic text retrieval*. Information Processing & Management.
-2. Spark Jones, K. (1972). *A statistical interpretation of term specificity and its application in retrieval*. Journal of Documentation.
+2. Sparck Jones, K. (1972). *A statistical interpretation of term specificity and its application in retrieval*. Journal of Documentation.
 3. *Natural* NLP Module. Node Package Manager. Available: https://www.npmjs.com/package/natural

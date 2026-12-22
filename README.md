@@ -1,5 +1,7 @@
 # Document Grounded Dietary QA System using TF-IDF
 
+**Live site:** https://dietary-qa-system.vercel.app
+
 A document-grounded dietary question answering system using classical NLP techniques (TF-IDF retrieval).
 The system processes diet-related PDF books and answers user questions by retrieving the most relevant passages.
 
@@ -11,7 +13,7 @@ The system processes diet-related PDF books and answers user questions by retrie
 
 To design and implement a **small-scale, explainable NLP system** that:
 - Answers dietary questions using **only provided documents**
-- Avoids hallucination by **strict document grounding**
+- Avoids invented text by **strict document grounding**
 - Uses **classical techniques (TF-IDF)** instead of deep learning
 
 ---
@@ -217,7 +219,7 @@ A word test cannot prove that an answer is right, so read the saved answers too.
 ## ✅ Key Features
 
 - Fully explainable pipeline
-- No hallucination (document-grounded)
+- Answers are quoted from the documents, never generated
 - Scalable to 100+ documents (Provided ~45 documents currently)
 - Lightweight and efficient
 - Guarantees that all answers are derived strictly from the provided documents
@@ -239,6 +241,6 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ## 🧑🏻‍💻 Team Members
 
 - **P. Thrivikram**
-- **A. Guru Sai Harsha**
+- **[A. Guru Sai Harsha](https://github.com/HARSHA211969)**
 - **S. Abdul Sami**
 - **U. Karthikeya**
